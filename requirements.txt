@@ -1,0 +1,7 @@
+flask
+python-dotenv
+google-genai
+werkzeug
+reportlab
+markdown
+pytz

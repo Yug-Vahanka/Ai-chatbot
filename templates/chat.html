@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+
+    <!-- Link to external CSS file for styling -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <!-- Include Marked.js to convert Markdown to HTML -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+<!-- Main chat container -->
+<div class="chat-container">
+
+    <!-- Top bar with welcome message and buttons -->
+    <div class="top">
+        <div>Welcome {{user}}</div>
+
+        <div>
+            <!-- Button to clear chat history -->
+            <button onclick="clearChat()">Clear Chat</button>
+
+            <!-- Button to download chat as PDF -->
+            <button onclick="downloadChat()">Download PDF</button>
+            <button onclick="window.location.href='/dashboard'">📊 Dashboard</button>
+
+            <!-- Logout button with animation -->
+            <button class="logout-btn" onclick="logoutAnim(event)">Logout</button>
+        </div>
+    </div>
+
+    <!-- Chat messages will be displayed here -->
+    <div id="chatbox"></div>
+
+    <!-- Input area for typing messages -->
+    <div class="input-area">
+    <input id="msg" type="text" placeholder="Type message..." 
+           onkeypress="if(event.key==='Enter') send()">
+
+    <!-- Voice button -->
+    <button type="button" onclick="startVoice()">🎤</button>
+
+    <!-- Send button -->
+    <button onclick="send()">Send</button>
+</div>
+</div>
+
+<script>
+
+// Get reference to chatbox container
+const chatbox = document.getElementById("chatbox")
+
+// Function to clear chat history
+function clearChat(){
+    // Ask confirmation before deleting
+    if(!confirm("Delete all chat history?")) return
+
+    // Send request to backend to clear chat
+    fetch("/clear", {method:"POST"})
+    .then(r => r.json())
+    .then(() => {
+        // Clear chat UI
+        chatbox.innerHTML = ""
+    })
+}
+
+// Function to download chat as PDF
+function downloadChat(){
+    window.location.href = "/download"
+}
+
+// Function to load previous chat history
+function loadHistory(){
+    fetch("/history")
+    .then(r => r.json())
+    .then(data => {
+
+        // Clear current chatbox
+        chatbox.innerHTML = ""
+
+        // Loop through chat history
+        data.forEach(chat => {
+            addUser(chat[0])  // User message
+            addAI(chat[1])    // AI reply
+        })
+
+        // Scroll to bottom after loading
+        scrollBottom()
+    })
+}
+
+// Load history when page loads
+loadHistory()
+
+// Function to send message to server
+function send(){
+
+    // Get message input and remove extra spaces
+    let msg = document.getElementById("msg").value.trim()
+
+    // Do nothing if message is empty
+    if(msg.length === 0) return
+
+    // Display user message in UI
+    addUser(msg)
+
+    // Clear input field
+    document.getElementById("msg").value = ""
+
+    // Show typing animation
+    showTyping()
+
+    // Send message to backend
+    fetch("/send", {
+        method:"POST",
+        headers:{"Content-Type":"application/x-www-form-urlencoded"},
+        body:"message=" + msg
+    })
+    .then(r => r.json())
+    .then(data => {
+
+        // Remove typing animation
+        removeTyping()
+
+        // Display AI response
+        addAI(data.reply)
+
+        // Scroll to bottom
+        scrollBottom()
+
+    })
+    .catch(() => {
+
+        // Remove typing animation on error
+        removeTyping()
+
+        // Show error message
+        addAI(" Server error occurred.")
+
+    })
+}
+
+// Function to display user message
+function addUser(text){
+    chatbox.innerHTML += `
+    <div class="msg user">
+        <div class="bubble">${text}</div>
+    </div>`
+}
+
+// Function to display AI message
+function addAI(text){
+    // Convert markdown to HTML
+    const formatted = marked.parse(text);  
+
+    chatbox.innerHTML += `
+    <div class="msg ai">
+        <!-- AI avatar -->
+        <img src="https://media.giphy.com/media/QTfX9Ejfra3ZmNxh6B/giphy.gif" class="avatar">
+        <div class="bubble">${formatted}</div>
+    </div>`
+}
+
+// Function to show typing animation
+function showTyping(){
+    chatbox.innerHTML += `
+    <div class="msg ai" id="typing">
+        <img src="https://media.giphy.com/media/QTfX9Ejfra3ZmNxh6B/giphy.gif" class="avatar">
+        <div class="bubble typing">
+            <span></span><span></span><span></span>
+        </div>
+    </div>`
+
+    // Scroll to bottom when typing appears
+    scrollBottom()
+}
+
+// Function to remove typing animation
+function removeTyping(){
+    let t = document.getElementById("typing")
+    if(t) t.remove()
+}
+
+// Function to scroll chat to bottom
+function scrollBottom(){
+    chatbox.scrollTop = chatbox.scrollHeight
+}
+
+// Logout animation function
+function logoutAnim(e){
+    e.preventDefault()
+
+    // Add fade-out effect
+    document.body.classList.add("fade-out")
+
+    // Redirect after animation
+    setTimeout(()=>{
+        window.location.href = "/logout"
+    },800)
+}
+// Voice input function
+function startVoice(){
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+    recognition.lang = "en-IN"; // You can change to also "hi-IN"
+
+    recognition.start();
+
+    recognition.onresult = function(event){
+        const text = event.results[0][0].transcript;
+
+        // Put voice text into input box
+        document.getElementById("msg").value = text;
+        send(); // Auto send message
+    };
+
+    recognition.onerror = function(event){
+        console.log("Voice error:", event.error);
+        alert("Voice recognition error");
+    };
+}
+</script>
+
+</body>
+</html>

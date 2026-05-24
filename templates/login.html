@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<!-- Link to external CSS file for styling -->
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Robot image and welcome text section -->
+    <div class="robot-container">
+        <!-- Robot image icon -->
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" class="robot">
+        
+        <!-- Welcome message -->
+        <h1 class="welcome-text">Welcome Back 🤖</h1>
+    </div>
+
+    <!-- Login form container with animation -->
+    <div class="box fade-in">
+
+        <!-- Login heading -->
+        <h2>Login</h2>
+
+        <!-- Login form -->
+        <form method="post">
+
+            <!-- Username input field -->
+            <input name="username" placeholder="Username" required>
+
+            <!-- Password input field -->
+            <input name="password" type="password" placeholder="Password" required>
+
+            <!-- Submit button -->
+            <button>Login</button>
+
+        </form>
+
+        <!-- Button to navigate to registration page -->
+        <button class="link-btn" onclick="window.location.href='/register'">Register</button>
+
+    </div>
+
+</body>
+</html>

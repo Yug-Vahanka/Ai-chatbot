@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <!--  ADD CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>📊 Chat Dashboard</h2>
+
+
+<p>Total Users: <span id="users"></span></p>
+<p>Total Messages: <span id="messages"></span></p>
+<p>Most Active User: <span id="active"></span></p>
+
+<!--  Charts -->
+<h3>📅 Daily Messages</h3>
+<div class="chart-box">
+    <canvas id="dailyChart"></canvas>
+</div>
+
+<h3>👤 User Activity</h3>
+<div class="chart-box">
+    <canvas id="userChart"></canvas>
+</div>
+
+<h3>📈 Growth Rate</h3>
+<div class="chart-box">
+    <canvas id="growthChart"></canvas>
+</div>
+
+<h3>📊 Messages vs Users</h3>
+<div class="chart-box">
+    <canvas id="multiChart"></canvas>
+</div>
+
+<script>
+
+fetch("/analytics")
+.then(res => res.json())
+.then(data => {
+
+    document.getElementById("users").innerText = data.total_users;
+    document.getElementById("messages").innerText = data.total_messages;
+    document.getElementById("active").innerText = data.most_active_user;
+
+    //  DAILY CHART
+    const dailyLabels = data.daily_data.map(x => x[0]);
+    const dailyValues = data.daily_data.map(x => x[1]);
+
+    new Chart(document.getElementById("dailyChart"), {
+        type: "bar",
+        data: {
+            labels: dailyLabels,
+            datasets: [{
+                label: "Messages per Day",
+                data: dailyValues
+            }]
+        },
+        options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+    });
+
+//  USER ACTIVITY CHART (SAFE FIX)
+if (data.user_activity) {
+
+    const userLabels = data.user_activity.map(x => x[0]);
+    const userValues = data.user_activity.map(x => x[1]);
+
+    new Chart(document.getElementById("userChart"), {
+        type: "pie",
+        data: {
+            labels: userLabels,
+            datasets: [{
+                label: "User Activity",
+                data: userValues
+            }]
+        },
+         options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+    });
+
+}
+
+// 📈 Growth Chart
+const growthLabels = data.growth_data.map(x => x[0]);
+const growthValues = data.growth_data.map(x => x[1]);
+
+new Chart(document.getElementById("growthChart"), {
+    type: "line",
+    data: {
+        labels: growthLabels,
+        datasets: [{
+            label: "Growth Rate",
+            data: growthValues,
+            tension: 0.3
+        }]
+    },
+     options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
+// 📊 Multi-line Chart
+const multiLabels = data.multi_data.map(x => x.date);
+const messageData = data.multi_data.map(x => x.messages);
+const userData = data.multi_data.map(x => x.users);
+
+new Chart(document.getElementById("multiChart"), {
+    type: "line",
+    data: {
+        labels: multiLabels,
+        datasets: [
+            {
+                label: "Messages",
+                data: messageData,
+                tension: 0.3
+            },
+            {
+                label: "Users",
+                data: userData,
+                tension: 0.3
+            }
+        ]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false
+    }
+});
+
+});
+
+</script>
+
+</body>
+</html>

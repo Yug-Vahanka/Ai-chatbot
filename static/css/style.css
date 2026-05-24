@@ -1,0 +1,257 @@
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+margin:0;
+}
+.box{
+width:320px;
+margin:120px auto;
+padding:20px;
+background:#1e293b;
+border-radius:10px;
+text-align:center;
+}
+
+.box input{
+width:100%;
+padding:10px;
+margin:6px 0;
+border:1px solid #334155;
+border-radius:6px;
+background:#020617;
+color:white;
+}
+button{
+padding:10px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1d4ed8;
+}
+.chat-container{
+width:650px;
+margin:40px auto;
+background:#1e293b;
+padding:20px;
+border-radius:12px;
+box-shadow:0 0 15px rgba(0,0,0,0.4);
+}
+#chatbox{
+height:420px;
+overflow-y:auto;
+border:1px solid #334155;
+padding:10px;
+border-radius:8px;
+background:#020617;
+}
+.input-area{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.input-area input{
+flex:1;
+padding:12px;
+border-radius:8px;
+border:1px solid #334155;
+background:#020617;
+color:white;
+}
+
+.input-area input:focus{
+outline:none;
+border-color:#2563eb;
+}
+
+
+
+.top{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+align-items:center;
+}
+
+
+
+.msg{
+display:flex;
+margin:10px 0;
+align-items:flex-end;
+}
+
+.msg.user{
+justify-content:flex-end;
+}
+
+.msg.ai{
+justify-content:flex-start;
+}
+
+
+
+.bubble{
+max-width:65%;
+padding:12px 14px;
+border-radius:15px;
+background:#334155;
+color:white;
+}
+
+.msg.user .bubble{
+background:#2563eb;
+}
+
+
+
+.avatar{
+width:30px;
+height:30px;
+margin-right:8px;
+}
+
+
+
+.typing span{
+display:inline-block;
+width:6px;
+height:6px;
+margin:2px;
+background:white;
+border-radius:50%;
+animation: blink 1.4s infinite;
+}
+
+.typing span:nth-child(2){ animation-delay:0.2s; }
+.typing span:nth-child(3){ animation-delay:0.4s; }
+
+@keyframes blink{
+0%{opacity:0.2}
+20%{opacity:1}
+100%{opacity:0.2}
+}
+
+
+.robot-container{
+text-align:center;
+margin-top:60px;
+animation: slideDown 1s ease;
+}
+
+.robot{
+width:90px;
+animation: float 2s infinite ease-in-out;
+}
+
+.welcome-text{
+margin-top:10px;
+font-size:22px;
+color:#38bdf8;
+animation: fadeIn 2s ease;
+}
+
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-15px)}
+100%{transform:translateY(0)}
+}
+
+
+@keyframes slideDown{
+from{transform:translateY(-50px);opacity:0}
+to{transform:translateY(0);opacity:1}
+}
+
+
+.fade-in{
+animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0}
+to{opacity:1}
+}
+
+
+.fade-out{
+animation: fadeOut 0.8s ease forwards;
+}
+
+@keyframes fadeOut{
+from{opacity:1}
+to{opacity:0}
+}
+.logout-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+.register-btn{
+    background:#22c55e;
+    color:white;
+    border:none;
+    padding:10px;
+    width:100%;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.register-btn:hover{
+    background:#16a34a;
+}
+.link-btn{
+    margin-top:10px;
+    background:transparent;
+    color:#38bdf8;
+    border:1px solid #38bdf8;
+    padding:8px 14px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.link-btn:hover{
+    background:#38bdf8;
+    color:black;
+}
+.bubble strong {
+    color: #38bdf8;
+}
+
+.bubble ul {
+    padding-left: 20px;
+}
+
+.bubble li {
+    margin-bottom: 5px;
+}
+
+.bubble p {
+    margin: 5px 0;
+}
+.chart-box{
+    width: 700px;
+    height: 350px;
+    margin: 20px auto;
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+}

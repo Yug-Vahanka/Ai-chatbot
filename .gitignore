@@ -1,0 +1,27 @@
+# Environment variables (keep secrets safe)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# SQLite database
+database/database.db
+
+# Log files
+logs/
+
+# Virtual environment
+venv/
+env/
+
+# PDF exports
+*.pdf
+
+# VS Code settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

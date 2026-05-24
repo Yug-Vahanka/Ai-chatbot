@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+
+<!-- Link to external CSS file for styling -->
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <!-- Robot image and heading section -->
+    <div class="robot-container">
+        <!-- Robot icon image -->
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712027.png" class="robot">
+        
+        <!-- Page title -->
+        <h1 class="welcome-text">Create Account</h1>
+    </div>
+
+    <!-- Registration form container with animation -->
+    <div class="box fade-in">
+
+        <!-- Register heading -->
+        <h2>Register</h2>
+
+        <!-- Registration form -->
+        <form method="post">
+
+            <!-- Username input field -->
+            <input name="username" placeholder="Username" required>
+
+            <!-- Password input field -->
+            <input name="password" type="password" placeholder="Password" required>
+
+            <!-- Confirm password input field -->
+            <input name="confirm_password" type="password" placeholder="Confirm Password" required>
+
+            <!-- Submit button to create account -->
+            <button class="register-btn">Create Account</button>
+
+        </form>
+
+        <!-- Button to navigate back to login page -->
+        <button class="link-btn" onclick="window.location.href='/login'">Login</button>
+
+    </div>
+
+</body>
+</html>
